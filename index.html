@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landenkiezer</title>
+  <meta property="og:title" content="Landenkiezer – waar gaan we heen?">
+  <meta property="og:description" content="Vul in 5 minuten de stellingen in en ontdek welke landen bij jou en de groep passen.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div id="meldingen"></div>
+
+  <!-- Start -->
+  <section id="start" class="verborgen">
+    <h1>Landenkiezer</h1>
+    <p>Waar gaan we heen voor drie weken? Beantwoord <span id="aantal"></span> vragen (ongeveer <span id="minuten"></span> minuten). Daarna zie je welke landen het best bij jou passen.</p>
+    <p class="zacht">Aan het eind krijg je een code. Stuur die in de groepsapp, zodat we samen de groepsuitslag kunnen maken.</p>
+    <div class="kaart">
+      <label for="naam"><strong>Je voornaam</strong></label>
+      <input type="text" id="naam" autocomplete="given-name" maxlength="20" placeholder="Bijv. Anna">
+      <p></p>
+      <button id="begin" class="vol" disabled>Begin</button>
+    </div>
+    <div id="hervat" class="kaart verborgen">
+      <p>Je was al begonnen.</p>
+      <div class="rij">
+        <button id="ga-verder">Ga verder</button>
+        <button id="opnieuw-start" class="tweede">Opnieuw beginnen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vragen -->
+  <section id="vragen" class="verborgen">
+    <div class="rij" style="justify-content: space-between">
+      <button id="terug" class="link">← Vorige</button>
+      <span class="zacht" id="teller"></span>
+    </div>
+    <div class="voortgang"><div id="balk"></div></div>
+    <div class="stelling" id="stelling"></div>
+    <p class="zacht verborgen" id="hint"></p>
+    <div class="antwoorden" id="antwoorden"></div>
+    <div class="antwoorden keuzes verborgen" id="keuzes"></div>
+    <p></p>
+    <button id="verder" class="vol verborgen">Verder</button>
+  </section>
+
+  <!-- Resultaat -->
+  <section id="resultaat" class="verborgen">
+    <h1>Klaar, <span id="naam-klaar"></span>!</h1>
+    <div class="kaart">
+      <p><strong>Stuur deze code in de groepsapp:</strong></p>
+      <div class="code" id="code"></div>
+      <div class="rij">
+        <button id="deel">Delen</button>
+        <button id="kopieer" class="tweede">Kopieer</button>
+        <span class="zacht" id="gekopieerd"></span>
+      </div>
+    </div>
+
+    <h2>Jouw top 5</h2>
+    <div class="tabs" id="periodes"></div>
+    <div id="top5"></div>
+    <p class="zacht">Dit is een inspiratielijst, geen definitief advies. De groep beslist zelf.</p>
+    <button id="opnieuw" class="link">Antwoorden wijzigen of opnieuw beginnen</button>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/code.js"></script>
+<script src="js/weergave.js"></script>
+<script src="js/vragenlijst.js"></script>
+</body>
+</html>

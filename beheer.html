@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Landenkiezer – groepsuitslag</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Groepsuitslag</h1>
+  <div id="meldingen"></div>
+
+  <div class="kaart">
+    <p><strong>Plak hier de codes van iedereen.</strong> Je mag ook een heel stuk van het groepsgesprek plakken; de codes worden er vanzelf uitgehaald.</p>
+    <textarea id="invoer" placeholder="LK1-Anna-34152245&#10;LK1-Bram-21455312"></textarea>
+    <p></p>
+    <div class="rij">
+      <button id="bereken">Bereken</button>
+      <button id="leeg" class="link">Leegmaken</button>
+    </div>
+  </div>
+
+  <div id="problemen"></div>
+
+  <section id="uitslag" class="verborgen">
+    <div class="personen" id="personen"></div>
+    <div class="tabs" id="periodes"></div>
+
+    <h2>Top 5 voor de groep</h2>
+    <div id="groep"></div>
+    <details>
+      <summary>Alle landen bekijken</summary>
+      <div id="rest"></div>
+    </details>
+
+    <h2>Top 5 per persoon</h2>
+    <div id="perpersoon"></div>
+    <p class="zacht">Dit is een inspiratielijst, geen definitief advies. De groep beslist zelf.</p>
+  </section>
+
+  <p class="zacht"><a href="controle.html">Controle van de gegevens</a></p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/code.js"></script>
+<script src="js/weergave.js"></script>
+<script src="js/beheer.js"></script>
+</body>
+</html>

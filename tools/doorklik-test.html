@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Doorklik-test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    iframe { width: 390px; height: 700px; border: 1px solid #ccc; margin-right: 10px; }
+    .ok { color: green; } .fout { color: #b42318; font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Doorklik-test</h1>
+<p>Klikt automatisch twee keer de vragenlijst door (twee verzonnen personen), plakt beide codes in de beheerpagina en controleert de uitkomst.
+Open via de lokale webserver: <code>http://localhost:8000/tools/doorklik-test.html</code>.
+Let op: dit wist de opgeslagen voortgang van de vragenlijst in deze browser.</p>
+<ol id="log"></ol>
+<p id="eind"></p>
+<iframe id="frame"></iframe>
+
+<script>
+  const log = (tekst, ok = true) => {
+    const li = document.createElement('li');
+    li.className = ok ? 'ok' : 'fout';
+    li.textContent = (ok ? 'OK  ' : 'FOUT  ') + tekst;
+    document.getElementById('log').appendChild(li);
+    if (!ok) fouten++;
+  };
+  let fouten = 0;
+  const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
+  const frame = document.getElementById('frame');
+
+  async function laadPagina(url) {
+    frame.src = url;
+    await new Promise((r) => (frame.onload = r));
+    const doc = () => frame.contentDocument;
+    // wacht tot de gegevens geladen zijn
+    for (let i = 0; i < 100; i++) {
+      if (frame.contentWindow.LK && doc().querySelector('#start:not(.verborgen), #invoer, .meldingen')) break;
+      await wacht(50);
+    }
+    await wacht(200);
+    return doc();
+  }
+
+  async function vulIn(naam, kiesAntwoord) {
+    localStorage.removeItem('landenkiezer-voortgang');
+    const doc = await laadPagina('../index.html');
+    const fout = doc.querySelector('.meldingen.fout');
+    if (fout) log('foutmelding op de vragenlijst: ' + fout.textContent.trim(), false);
+    doc.getElementById('naam').value = naam;
+    doc.getElementById('naam').dispatchEvent(new Event('input'));
+    doc.getElementById('begin').click();
+    let aantal = 0;
+    for (let i = 0; i < 200 && doc.getElementById('resultaat').classList.contains('verborgen'); i++) {
+      // Meerkeuzevraag: kies de eerste twee opties en ga verder
+      if (!doc.getElementById('keuzes').classList.contains('verborgen')) {
+        const opties = doc.querySelectorAll('#keuzes button');
+        [...opties].slice(0, 2).forEach((b) => b.click());
+        doc.getElementById('verder').click();
+        aantal++;
+        await wacht(150);
+        continue;
+      }
+      const knoppen = doc.querySelectorAll('#antwoorden button');
+      if (!knoppen.length) { await wacht(50); continue; }
+      knoppen[kiesAntwoord(aantal) - 1].click();
+      aantal++;
+      await wacht(250);
+    }
+    log(`${naam}: ${aantal} stellingen beantwoord`, aantal >= 20);
+    const code = doc.getElementById('code').textContent;
+    log(`${naam}: code ${code}`, /^LK\d+-/.test(code));
+    const top = [...doc.querySelectorAll('#top5 .resultaat .naam')].map((n) => n.textContent.trim());
+    log(`${naam}: top ${top.length}: ${top.join(', ')}`, top.length > 0);
+    // andere reisperiode
+    const tabs = doc.querySelectorAll('#periodes button');
+    if (tabs[1]) {
+      tabs[1].click();
+      await wacht(100);
+      log(`${naam}: wisselen van reisperiode werkt`, doc.querySelectorAll('#top5 .resultaat').length > 0);
+    }
+    return code;
+  }
+
+  async function start() {
+    const codeA = await vulIn('Test Anna', (i) => [5, 4, 2, 5, 1][i % 5]);
+    const codeB = await vulIn('Test Bram', (i) => [1, 2, 4, 3, 5][i % 5]);
+
+    localStorage.removeItem('landenkiezer-beheer-codes');
+    const doc = await laadPagina('../beheer.html');
+    doc.getElementById('invoer').value = `[19:03] Anna: ${codeA}\n[19:05] Bram: hier ${codeB} :)`;
+    doc.getElementById('bereken').click();
+    await wacht(200);
+    const personen = doc.querySelectorAll('#personen span').length;
+    log(`beheer: ${personen} personen gevonden`, personen === 2);
+    const groep = [...doc.querySelectorAll('#groep .resultaat')].map((k) => k.querySelector('.naam').textContent.trim() + ' ' + k.querySelector('.score').textContent);
+    log(`beheer: groeps-top: ${groep.join(', ')}`, groep.length > 0);
+    log(`beheer: uitleg aanwezig`, doc.querySelectorAll('#groep .uitleg p').length > 0);
+    log(`beheer: top 5 per persoon`, doc.querySelectorAll('#perpersoon .kaart').length === 2);
+
+    doc.getElementById('invoer').value = 'LK999-Oud-12345';
+    doc.getElementById('bereken').click();
+    await wacht(100);
+    log('beheer: code van oude versie wordt gemeld', /andere versie/.test(doc.getElementById('problemen').textContent));
+    localStorage.removeItem('landenkiezer-beheer-codes');
+    localStorage.removeItem('landenkiezer-voortgang');
+
+    const controle = await laadPagina('../controle.html');
+    const foutBlok = controle.querySelector('.meldingen.fout');
+    log('controle: geen fouten in de gegevens', !foutBlok);
+    log(`controle: ${controle.querySelectorAll('#landen tr').length - 1} landen in de tabel`, controle.querySelectorAll('#landen tr').length > 1);
+
+    document.getElementById('eind').textContent = fouten ? `KLAAR MET FOUTEN (${fouten})` : 'KLAAR: alles in orde';
+    document.getElementById('eind').className = fouten ? 'fout' : 'ok';
+  }
+
+  start().catch((e) => {
+    log('onverwachte fout: ' + e.message, false);
+    document.getElementById('eind').textContent = 'KLAAR MET FOUTEN';
+  });
+</script>
+</body>
+</html>

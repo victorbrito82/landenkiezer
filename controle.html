@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Landenkiezer – controle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="breed">
+  <h1>Controle van de gegevens</h1>
+  <p class="zacht">Deze pagina leest de bestanden in <code>data/</code> en laat fouten en een overzicht zien. Herlaad de pagina na elke aanpassing.</p>
+  <div id="meldingen"></div>
+  <div id="samenvatting"></div>
+
+  <h2>Landscores</h2>
+  <p class="zacht">Ga met je muis over een score (of tik erop) om te zien waarom.</p>
+  <div class="tabs" id="periodes"></div>
+  <div class="tabel-scroll" id="landen"></div>
+  <p class="zacht" id="waarom"></p>
+
+  <h2>Stellingen</h2>
+  <div class="tabel-scroll" id="stellingen"></div>
+
+  <p class="zacht"><a href="index.html">Vragenlijst</a> · <a href="beheer.html">Groepsuitslag</a></p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/weergave.js"></script>
+<script src="js/controle.js"></script>
+</body>
+</html>
