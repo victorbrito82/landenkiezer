@@ -8,7 +8,7 @@ Wat het project moet kunnen, staat in [DevDoc.md](DevDoc.md).
 
 ## Hoe het werkt voor je vrienden
 
-1. Je stuurt één link in de groepsapp (WhatsApp of Signal).
+1. Je stuurt één link in de groepsapp (WhatsApp of Signal): **https://victorbrito82.github.io/landenkiezer/**
 2. Iedereen vult zijn naam in en beantwoordt de vragen (± 5 minuten):
    - **stellingen** met vijf antwoorden, van "helemaal oneens" tot "helemaal eens";
    - **meerkeuzevragen** over landschap, cultuur en activiteiten (maximaal 3 opties aantikken).
@@ -145,11 +145,17 @@ tools/doorklik-test.html  Klikt de vragenlijst en beheerpagina automatisch door
   of `node tools/test.js` als Node.js is geïnstalleerd. Elke regel hoort met `OK` te beginnen.
 - **De echte pagina's:** start de webserver en open http://localhost:8000/tools/doorklik-test.html. Die vult twee keer de vragenlijst in, plakt de codes op de beheerpagina en controleert de uitkomst.
 
-## Online zetten
+## Online
 
-Dit moet nog gebeuren. Het plan is GitHub Pages: gratis hosting, met een link als `<gebruikersnaam>.github.io/landenkiezer`. Daarna kun je de link in de groepsapp delen.
+De site staat op GitHub Pages:
+
+- **Vragenlijst (link voor de groepsapp):** https://victorbrito82.github.io/landenkiezer/
+- **Beheerpagina (codes plakken, groepsuitslag):** https://victorbrito82.github.io/landenkiezer/beheer.html
+- **Controlepagina:** https://victorbrito82.github.io/landenkiezer/controle.html
+- **Repository op GitHub:** https://github.com/victorbrito82/landenkiezer
+
+Bij elke `git push` naar `main` bouwt GitHub Pages de site automatisch opnieuw; er is geen build-stap of workflow nodig.
 
 ## Nog te doen
 
-- Online zetten op GitHub Pages.
 - De doorklik-test een keer handmatig draaien in de browser als eindcontrole.
